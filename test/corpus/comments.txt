@@ -1,0 +1,65 @@
+=============
+Comment lines
+=============
+
+NB. Helpers
+NB. ========
+
+---
+
+(source_file
+  (comment)
+  (comment))
+
+========================
+Comment after a sentence
+========================
+
+rem =: ":@(''"_^:(1&=))  NB. if the count is one remove it
+
+---
+
+(source_file
+  (assignment
+    (identifier)
+    (expression
+      (primitive)
+      (primitive)
+      (parenthesized_expression
+        (expression
+          (string)
+          (primitive)
+          (number)
+          (primitive)
+          (parenthesized_expression
+            (expression
+              (number)
+              (primitive)
+              (primitive)))))))
+  (comment))
+
+=======
+Shebang
+=======
+
+#! /opt/j9.5/bin/jconsole
+main''
+
+---
+
+(source_file
+  (expression
+    (primitive)
+    (primitive)
+    (primitive)
+    (identifier)
+    (primitive)
+    (primitive)
+    (number)
+    (primitive)
+    (identifier)
+    (primitive)
+    (identifier))
+  (expression
+    (identifier)
+    (string)))

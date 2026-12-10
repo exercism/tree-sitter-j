@@ -1,0 +1,112 @@
+===========================
+Global and local assignment
+===========================
+
+x =: 1
+y =. 2
+
+---
+
+(source_file
+  (assignment
+    (identifier)
+    (expression
+      (number)))
+  (assignment
+    (identifier)
+    (expression
+      (number))))
+
+==================
+Chained assignment
+==================
+
+x =: y =. 3
+
+---
+
+(source_file
+  (assignment
+    (identifier)
+    (assignment
+      (identifier)
+      (expression
+        (number)))))
+
+============================
+Assignment inside a sentence
+============================
+
+res=. res, y e. > i
+
+---
+
+(source_file
+  (assignment
+    (identifier)
+    (expression
+      (identifier)
+      (primitive)
+      (identifier)
+      (primitive)
+      (primitive)
+      (identifier))))
+
+===========================
+Assignment of several names
+===========================
+
+'year month week dayofweek'=: y
+
+---
+
+(source_file
+  (assignment
+    (string)
+    (expression
+      (identifier))))
+
+===================================
+Assignment to names given by a noun
+===================================
+
+(]ABILITIES)=: (, hitpoints) generate_6 ''
+
+---
+
+(source_file
+  (assignment
+    (parenthesized_expression
+      (expression
+        (primitive)
+        (identifier)))
+    (expression
+      (parenthesized_expression
+        (expression
+          (primitive)
+          (identifier)))
+      (identifier)
+      (string))))
+
+=========
+Locatives
+=========
+
+assert 0 0 -:&> position__r
+pat =. Jchar_jregex_
+
+---
+
+(source_file
+  (expression
+    (identifier)
+    (number)
+    (number)
+    (primitive)
+    (primitive)
+    (primitive)
+    (identifier))
+  (assignment
+    (identifier)
+    (expression
+      (identifier))))

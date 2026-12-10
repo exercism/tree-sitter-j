@@ -1,0 +1,133 @@
+===================================
+Graphic primitives with inflections
+===================================
+
++/ . * {:: &.: ^:_1 ;._3 /..
+
+---
+
+(source_file
+  (expression
+    (primitive)
+    (primitive)
+    (primitive)
+    (primitive)
+    (primitive)
+    (primitive)
+    (primitive)
+    (number)
+    (primitive)
+    (number)
+    (primitive)))
+
+===============================
+Primitives spelled with letters
+===============================
+
+i. a. a: p: E. I. m. F.:
+
+---
+
+(source_file
+  (expression
+    (primitive)
+    (primitive)
+    (primitive)
+    (primitive)
+    (primitive)
+    (primitive)
+    (primitive)
+    (primitive)))
+
+=================================
+Tacit verb from the leap exercise
+=================================
+
+leapYear=: [: -.@-:/ 0 = 4 100 400&|
+
+---
+
+(source_file
+  (assignment
+    (identifier)
+    (expression
+      (primitive)
+      (primitive)
+      (primitive)
+      (primitive)
+      (primitive)
+      (number)
+      (primitive)
+      (number)
+      (number)
+      (number)
+      (primitive)
+      (primitive))))
+
+===========================================
+Gerund from the collatz-conjecture exercise
+===========================================
+
+collatz=: -:`(1 + 3&*) @. (2&|)
+steps  =: [: <:@# collatz^:(>&1)^:(< _)
+
+---
+
+(source_file
+  (assignment
+    (identifier)
+    (expression
+      (primitive)
+      (primitive)
+      (parenthesized_expression
+        (expression
+          (number)
+          (primitive)
+          (number)
+          (primitive)
+          (primitive)))
+      (primitive)
+      (parenthesized_expression
+        (expression
+          (number)
+          (primitive)
+          (primitive)))))
+  (assignment
+    (identifier)
+    (expression
+      (primitive)
+      (primitive)
+      (primitive)
+      (primitive)
+      (identifier)
+      (primitive)
+      (parenthesized_expression
+        (expression
+          (primitive)
+          (primitive)
+          (number)))
+      (primitive)
+      (parenthesized_expression
+        (expression
+          (primitive)
+          (number))))))
+
+===================
+Foreign conjunction
+===================
+
+leapYear=: 'You need to implement this verb.'13!:8 (55)
+
+---
+
+(source_file
+  (assignment
+    (identifier)
+    (expression
+      (string)
+      (number)
+      (primitive)
+      (number)
+      (parenthesized_expression
+        (expression
+          (number))))))

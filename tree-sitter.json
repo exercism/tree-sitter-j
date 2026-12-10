@@ -1,0 +1,37 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "j",
+      "camelcase": "J",
+      "title": "J",
+      "scope": "source.j",
+      "file-types": [
+        "ijs"
+      ],
+      "injection-regex": "^j$",
+      "class-name": "TreeSitterJ"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "description": "Tree-sitter grammar for J, used by Exercism's representer",
+    "authors": [
+      {
+        "name": "Exercism"
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/exercism/tree-sitter-j"
+    }
+  },
+  "bindings": {
+    "c": true,
+    "go": true,
+    "node": true,
+    "python": true,
+    "rust": true,
+    "swift": true
+  }
+}

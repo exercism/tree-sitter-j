@@ -1,0 +1,230 @@
+===================
+If, elseif and else
+===================
+
+annotate=: {{
+  if. *./ 1&>: $y do.
+    ] y
+  elseif. 1 = {.$y do.
+    board_1_x_n y
+  else.
+    board_ge_2_x_2 y
+  end.
+}}
+
+---
+
+(source_file
+  (assignment
+    (identifier)
+    (expression
+      (direct_definition
+        (body
+          (if_statement
+            (block
+              (expression
+                (primitive)
+                (primitive)
+                (number)
+                (primitive)
+                (primitive)
+                (primitive)
+                (identifier)))
+            (block
+              (expression
+                (primitive)
+                (identifier)))
+            (elseif_clause
+              (block
+                (expression
+                  (number)
+                  (primitive)
+                  (primitive)
+                  (primitive)
+                  (identifier)))
+              (block
+                (expression
+                  (identifier)
+                  (identifier))))
+            (else_clause
+              (block
+                (expression
+                  (identifier)
+                  (identifier))))))))))
+
+===============
+For with a name
+===============
+
+move=: {{ for_i. y do. direction i~ position end. '' }}
+
+---
+
+(source_file
+  (assignment
+    (identifier)
+    (expression
+      (direct_definition
+        (body
+          (for_statement
+            (identifier)
+            (block
+              (expression
+                (identifier)))
+            (block
+              (expression
+                (identifier)
+                (identifier)
+                (primitive)
+                (identifier))))
+          (expression
+            (string)))))))
+
+=====================
+For, while and whilst
+=====================
+
+{{
+  for. i. 3 do. end.
+  while. i < y do. i=. >: i end.
+  whilst. 0 do. break. end.
+}}
+
+---
+
+(source_file
+  (expression
+    (direct_definition
+      (body
+        (for_statement
+          (block
+            (expression
+              (primitive)
+              (number))))
+        (while_statement
+          (block
+            (expression
+              (identifier)
+              (primitive)
+              (identifier)))
+          (block
+            (assignment
+              (identifier)
+              (expression
+                (primitive)
+                (identifier)))))
+        (while_statement
+          (block
+            (expression
+              (number)))
+          (block
+            (break_statement)))))))
+
+======
+Select
+======
+
+{{
+  select. expected
+  case. 'json_false' do. expected=: 0
+  fcase. 2 do.
+  case. 3;4 do. continue.
+  end.
+}}
+
+---
+
+(source_file
+  (expression
+    (direct_definition
+      (body
+        (select_statement
+          (block
+            (expression
+              (identifier)))
+          (case_clause
+            (block
+              (expression
+                (string)))
+            (block
+              (assignment
+                (identifier)
+                (expression
+                  (number)))))
+          (case_clause
+            (block
+              (expression
+                (number)))
+            (block))
+          (case_clause
+            (block
+              (expression
+                (number)
+                (primitive)
+                (number)))
+            (block
+              (continue_statement))))))))
+
+=============
+Try and catch
+=============
+
+{{
+  try.
+    0!:100 y
+  catch.
+    0 return.
+  catcht. throw.
+  catchd.
+  end.
+}}
+
+---
+
+(source_file
+  (expression
+    (direct_definition
+      (body
+        (try_statement
+          (block
+            (expression
+              (number)
+              (primitive)
+              (number)
+              (identifier)))
+          (catch_clause
+            (block
+              (expression
+                (number))
+              (return_statement)))
+          (catch_clause
+            (block
+              (throw_statement)))
+          (catch_clause
+            (block)))))))
+
+======================
+Assert, goto and label
+======================
+
+{{
+  assert. y > 0
+  goto_done.
+  label_done.
+}}
+
+---
+
+(source_file
+  (expression
+    (direct_definition
+      (body
+        (assert_statement
+          (expression
+            (identifier)
+            (primitive)
+            (number)))
+        (goto_statement
+          (identifier))
+        (label_statement
+          (identifier))))))

@@ -1,0 +1,211 @@
+=============================
+Monad define from a test file
+=============================
+
+test_leap_test_01  =: monad define
+  Description=: 'year not divisible by 4 in common year'
+
+  NB. year    =. 2015
+  assert 0 -: leapYear 2015
+)
+
+---
+
+(source_file
+  (assignment
+    (identifier)
+    (expression
+      (explicit_definition
+        (explicit_type)
+        (body
+          (assignment
+            (identifier)
+            (expression
+              (string)))
+          (comment)
+          (expression
+            (identifier)
+            (number)
+            (primitive)
+            (identifier)
+            (number)))))))
+
+======================
+Numbered explicit verb
+======================
+
+destroy=:3 : 0
+  codestroy''
+)
+
+---
+
+(source_file
+  (assignment
+    (identifier)
+    (expression
+      (explicit_definition
+        (explicit_type)
+        (number)
+        (body
+          (expression
+            (identifier)
+            (string)))))))
+
+=========================
+Monadic and dyadic bodies
+=========================
+
+f=: verb define
+  y + 1
+:
+  x + y
+)
+
+---
+
+(source_file
+  (assignment
+    (identifier)
+    (expression
+      (explicit_definition
+        (explicit_type)
+        (body
+          (expression
+            (identifier)
+            (primitive)
+            (number)))
+        (body
+          (expression
+            (identifier)
+            (primitive)
+            (identifier)))))))
+
+==========
+Empty body
+==========
+
+g=: dyad define NB. does nothing
+)
+
+---
+
+(source_file
+  (assignment
+    (identifier)
+    (expression
+      (explicit_definition
+        (explicit_type)
+        (comment)))))
+
+=================
+Define on its own
+=================
+
+h=: define
+  y
+)
+
+---
+
+(source_file
+  (assignment
+    (identifier)
+    (expression
+      (explicit_definition
+        (body
+          (expression
+            (identifier)))))))
+
+=============================
+One-line explicit definitions
+=============================
+
+add=: 3 : 'y + 1'
+teq=: 1 : '|@- <:!.0 m * >.&|'
+
+---
+
+(source_file
+  (assignment
+    (identifier)
+    (expression
+      (number)
+      (primitive)
+      (string)))
+  (assignment
+    (identifier)
+    (expression
+      (number)
+      (primitive)
+      (string))))
+
+===============
+Noun from 0 : 0
+===============
+
+0 : 0
+  Usage
+  jconsole bin/test_generator.ijs slug
+)
+
+---
+
+(source_file
+  (expression
+    (explicit_noun
+      (explicit_type)
+      (number)
+      (text))))
+
+==================================================
+Noun define with a line that starts with a bracket
+==================================================
+
+t=: noun define
+line one
+  ) not the end
+)
+
+---
+
+(source_file
+  (assignment
+    (identifier)
+    (expression
+      (explicit_noun
+        (explicit_type)
+        (text)))))
+
+==========
+Empty noun
+==========
+
+e=: 0 : 0
+)
+
+---
+
+(source_file
+  (assignment
+    (identifier)
+    (expression
+      (explicit_noun
+        (explicit_type)
+        (number)))))
+
+====
+Note
+====
+
+Note 'About'
+Some text.
+)
+
+---
+
+(source_file
+  (note
+    (expression
+      (string))
+    (text)))

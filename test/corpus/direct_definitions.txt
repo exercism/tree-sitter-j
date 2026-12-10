@@ -1,0 +1,214 @@
+==========================
+One-line direct definition
+==========================
+
+score=: {{ x~ y }}
+
+---
+
+(source_file
+  (assignment
+    (identifier)
+    (expression
+      (direct_definition
+        (body
+          (expression
+            (identifier)
+            (primitive)
+            (identifier)))))))
+
+====================================
+Direct definition over several lines
+====================================
+
+size=:{{
+  if. 0 = y do. 0 0 return. end.
+  /:~ (, (([: <./ ] #~ y <: *) _1 0 1&+)) >.@%: y
+}}
+
+---
+
+(source_file
+  (assignment
+    (identifier)
+    (expression
+      (direct_definition
+        (body
+          (if_statement
+            (block
+              (expression
+                (number)
+                (primitive)
+                (identifier)))
+            (block
+              (expression
+                (number)
+                (number))
+              (return_statement)))
+          (expression
+            (primitive)
+            (primitive)
+            (parenthesized_expression
+              (expression
+                (primitive)
+                (parenthesized_expression
+                  (expression
+                    (parenthesized_expression
+                      (expression
+                        (primitive)
+                        (primitive)
+                        (primitive)
+                        (primitive)
+                        (primitive)
+                        (primitive)
+                        (identifier)
+                        (primitive)
+                        (primitive)))
+                    (number)
+                    (number)
+                    (number)
+                    (primitive)
+                    (primitive)))))
+            (primitive)
+            (primitive)
+            (primitive)
+            (identifier)))))))
+
+=======================
+Typed direct definition
+=======================
+
+shift_count=: {{)a |.~ [: +/ *./\@:(e.&m) }}
+recite=:{{)m
+  's e'=. y
+}}
+
+---
+
+(source_file
+  (assignment
+    (identifier)
+    (expression
+      (direct_definition
+        (direct_type)
+        (body
+          (expression
+            (primitive)
+            (primitive)
+            (primitive)
+            (primitive)
+            (primitive)
+            (primitive)
+            (primitive)
+            (primitive)
+            (primitive)
+            (parenthesized_expression
+              (expression
+                (primitive)
+                (primitive)
+                (identifier))))))))
+  (assignment
+    (identifier)
+    (expression
+      (direct_definition
+        (direct_type)
+        (body
+          (assignment
+            (string)
+            (expression
+              (identifier))))))))
+
+=========================
+Nested direct definitions
+=========================
+
+rebase=: {{ output_base {{ [: u&#.^:_1 v&#. }} input_base y }}
+
+---
+
+(source_file
+  (assignment
+    (identifier)
+    (expression
+      (direct_definition
+        (body
+          (expression
+            (identifier)
+            (direct_definition
+              (body
+                (expression
+                  (primitive)
+                  (identifier)
+                  (primitive)
+                  (primitive)
+                  (primitive)
+                  (number)
+                  (identifier)
+                  (primitive)
+                  (primitive))))
+            (identifier)
+            (identifier)))))))
+
+===========
+Direct noun
+===========
+
+fly=:{{)nI know an old lady who swallowed a fly.
+I don't know why she swallowed the fly. Perhaps she'll die.
+}}
+
+---
+
+(source_file
+  (assignment
+    (identifier)
+    (expression
+      (direct_noun
+        (direct_type)
+        (text)))))
+
+==================================
+Direct noun followed by more words
+==================================
+
+spider=:{{)nIt wriggled.
+}} , fly backwash 1 2
+
+---
+
+(source_file
+  (assignment
+    (identifier)
+    (expression
+      (direct_noun
+        (direct_type)
+        (text))
+      (primitive)
+      (identifier)
+      (identifier)
+      (number)
+      (number))))
+
+=============================
+Direct definition with a rank
+=============================
+
+find_codons =: [: , {{
+  I. y
+}}"0
+
+---
+
+(source_file
+  (assignment
+    (identifier)
+    (expression
+      (primitive)
+      (primitive)
+      (direct_definition
+        (body
+          (expression
+            (primitive)
+            (identifier))))
+      (primitive)
+      (number))))

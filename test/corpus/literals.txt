@@ -1,0 +1,94 @@
+=============================
+Integers and negative numbers
+=============================
+
+1 _2 0 2013 05 13
+
+---
+
+(source_file
+  (expression
+    (number)
+    (number)
+    (number)
+    (number)
+    (number)
+    (number)))
+
+======================
+Decimals and exponents
+======================
+
+0.2408467 _3.5 1e3 2.5e_2
+
+---
+
+(source_file
+  (expression
+    (number)
+    (number)
+    (number)
+    (number)))
+
+==========================
+Infinity and indeterminate
+==========================
+
+_ __ _.
+
+---
+
+(source_file
+  (expression
+    (number)
+    (number)
+    (number)))
+
+=============================================
+Complex, rational, extended and based numbers
+=============================================
+
+1j2 1r3 2x 16bff 1p1
+
+---
+
+(source_file
+  (expression
+    (number)
+    (number)
+    (number)
+    (number)
+    (number)))
+
+=======
+Strings
+=======
+
+'Hello, World!'
+'Calm down, I know what I''m doing!'
+''
+
+---
+
+(source_file
+  (expression
+    (string))
+  (expression
+    (string))
+  (expression
+    (string)))
+
+==============
+Constant verbs
+==============
+
+0: 1: _1: _:
+
+---
+
+(source_file
+  (expression
+    (primitive)
+    (primitive)
+    (primitive)
+    (primitive)))
